@@ -1,6 +1,15 @@
 <script lang="ts">
 	import '../app.css';
+	import '@fontsource/space-grotesk/500.css';
+	import '@fontsource/space-grotesk/700.css';
+	import '@fontsource/instrument-sans/400.css';
+	import '@fontsource/instrument-sans/500.css';
+	import '@fontsource/jetbrains-mono/400.css';
+	import '@fontsource/jetbrains-mono/500.css';
 	import favicon from '#lib/assets/favicon.svg';
+	import DiscordIcon from '#lib/components/DiscordIcon.svelte';
+	import GitHubIcon from '#lib/components/GitHubIcon.svelte';
+	import { DISCORD_INVITE, ORG_GITHUB, OMNIBOT_DOCS, OMNIBOT_REPO } from '#lib/content/site';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -8,37 +17,76 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<title>GravenDev</title>
-	<meta name="description" content="Site de GravenDev — présentez OmniBot et rejoignez le Discord." />
+	<meta name="theme-color" content="#0f1420" />
 </svelte:head>
 
-<div class="min-h-screen bg-slate-950 text-slate-100 antialiased">
-	<header class="border-b border-slate-800">
-		<nav class="mx-auto flex max-w-5xl items-center gap-6 px-6 py-4 text-sm font-medium">
-			<a href="/" class="mr-auto text-base font-bold tracking-tight text-white">
-				Graven<span class="text-indigo-400">Dev</span>
+<div class="flex min-h-screen flex-col">
+	<header class="sticky top-0 z-20 border-b border-edge/60 bg-ink/85 backdrop-blur">
+		<nav class="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-5 text-sm sm:px-8">
+			<a href="/" class="font-display text-lg font-bold tracking-tight text-paper">
+				Graven<span class="text-blurple-soft">Dev</span>
 			</a>
-			<a href="/" class="text-slate-300 transition-colors hover:text-white">Accueil</a>
-			<a href="/omnibot" class="text-slate-300 transition-colors hover:text-white">OmniBot</a>
-			<a
-				href="https://discord.gg/graven"
-				target="_blank"
-				rel="noopener noreferrer"
-				class="rounded-full bg-indigo-500 px-4 py-1.5 text-white transition-colors hover:bg-indigo-400"
-			>
-				Discord
-			</a>
+			<div class="ml-auto flex items-center gap-5">
+				<a href="/#serveur" class="hidden text-mist transition-colors hover:text-paper sm:block"
+					>Le serveur</a
+				>
+				<a href="/omnibot" class="text-mist transition-colors hover:text-paper">OmniBot</a>
+				<a
+					href={ORG_GITHUB}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-mist transition-colors hover:text-paper"
+					aria-label="Organisation GitHub GravenDev"
+				>
+					<GitHubIcon />
+				</a>
+				<a
+					href={DISCORD_INVITE}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex items-center gap-2 rounded-md bg-blurple px-4 py-2 font-medium text-white transition-colors hover:bg-blurple-soft"
+				>
+					<DiscordIcon class="size-4" />
+					Rejoindre
+				</a>
+			</div>
 		</nav>
 	</header>
 
-	<main class="mx-auto max-w-5xl px-6 py-16">
+	<main class="flex-1">
 		{@render children()}
 	</main>
 
-	<footer class="border-t border-slate-800">
-		<div class="mx-auto max-w-5xl px-6 py-6 text-xs text-slate-500">
-			© {new Date().getFullYear()} GravenDev —
-			<a href="https://discord.gg/graven" class="hover:text-slate-300">Discord</a>
+	<footer class="border-t border-edge/60">
+		<div
+			class="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-mist sm:flex-row sm:items-center sm:px-8"
+		>
+			<p>
+				© {new Date().getFullYear()} Graven — Développement · Communauté de programmation
+				francophone
+			</p>
+			<ul class="flex gap-5 sm:ml-auto">
+				<li>
+					<a href={DISCORD_INVITE} class="transition-colors hover:text-paper" rel="noopener"
+						>Discord</a
+					>
+				</li>
+				<li>
+					<a href={OMNIBOT_REPO} class="transition-colors hover:text-paper" rel="noopener"
+						>OmniBot</a
+					>
+				</li>
+				<li>
+					<a href={OMNIBOT_DOCS} class="transition-colors hover:text-paper" rel="noopener"
+						>Documentation</a
+					>
+				</li>
+				<li>
+					<a href={ORG_GITHUB} class="transition-colors hover:text-paper" rel="noopener"
+						>GitHub</a
+					>
+				</li>
+			</ul>
 		</div>
 	</footer>
 </div>

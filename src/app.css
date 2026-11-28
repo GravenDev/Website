@@ -1,1 +1,47 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme {
+	/* Palette « éditeur de code, de nuit » */
+	--color-ink: #0f1420;
+	--color-panel: #161d2c;
+	--color-panel-2: #1b2436;
+	--color-edge: #26314a;
+	--color-mist: #8b97b0;
+	--color-paper: #dce4f2;
+	--color-blurple: #5865f2;
+	--color-blurple-soft: #7986f5;
+	--color-amber-code: #e8a33d;
+	--color-green-code: #7fd88f;
+	--color-red-code: #f07f7f;
+
+	--font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+	--font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+body {
+	font-family: var(--font-body);
+	background-color: var(--color-ink);
+	color: var(--color-paper);
+}
+
+/* Barre de défilement discrète, assortie au thème */
+* {
+	scrollbar-color: var(--color-edge) transparent;
+}

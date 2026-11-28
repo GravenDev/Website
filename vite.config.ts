@@ -14,8 +14,8 @@ export default defineConfig({
 			},
 			adapter: adapter({
 				// pure static output: all routes are prerendered (see src/routes/+layout.ts),
-				// so no SPA fallback page is needed
-				fallback: null
+				// no SPA fallback page
+				fallback: undefined
 			})
 		})
 	]

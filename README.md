@@ -1,56 +1,38 @@
-# sv
+# Site Graven — Développement
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Site vitrine statique de la communauté Discord [Graven — Développement | Programmation & Informatique](https://discord.gg/graven), avec une page dédiée à [OmniBot](https://github.com/GravenDev/OmniBot), le bot Discord open source de l'organisation.
 
-## Creating a project
+## Stack
 
-If you're seeing this, you've probably already done this step. Congrats!
+- [SvelteKit](https://svelte.dev/docs/kit) 3 + Svelte 5 (runes) + TypeScript
+- Tailwind CSS v4 (plugin Vite, configuration CSS-first)
+- Sortie statique via `@sveltejs/adapter-static` — toutes les routes sont pré-rendues au build, aucun backend
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
+## Développement
 
 ```sh
-# recreate this project
-npx sv@1.7.1 create --template minimal --types ts --install npm .
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # génère build/ (site statique prêt à héberger)
+npm run check    # svelte-check : TypeScript + accessibilité
 ```
 
-## Adding features
+## Structure
 
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
+```
+src/
+├─ app.css                 # design tokens Tailwind (@theme) + base
+├─ lib/
+│  ├─ components/          # LiveStats, ChatMock, icônes
+│  └─ content/             # tout le contenu éditorial (site.ts, omnibot.ts)
+└─ routes/
+   ├─ +layout.svelte       # header, footer, polices
+   ├─ +layout.ts           # prerender = true
+   ├─ +page.svelte         # landing Graven
+   └─ omnibot/+page.svelte # page OmniBot
 ```
 
-For example, to add Tailwind CSS:
+## Notes
 
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- Les compteurs de membres sont mis à jour côté navigateur via l'API d'invitation publique de Discord, avec des valeurs de repli figées dans `src/lib/content/site.ts`.
+- Hébergement : n'importe quel statique host (GitHub Pages, Netlify, Cloudflare Pages). Servir le dossier `build/`.

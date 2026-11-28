@@ -1,12 +1,198 @@
-<section class="space-y-6">
-	<h1 class="text-4xl font-bold tracking-tight text-white">GravenDev</h1>
-	<p class="max-w-prose text-slate-400">
-		Placeholder — contenu de la page d'accueil à venir.
-	</p>
-	<a
-		href="/omnibot"
-		class="inline-block rounded-full bg-indigo-500 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-400"
+<script lang="ts">
+	import ChatMock from '#lib/components/ChatMock.svelte';
+	import LiveStats from '#lib/components/LiveStats.svelte';
+	import DiscordIcon from '#lib/components/DiscordIcon.svelte';
+	import GitHubIcon from '#lib/components/GitHubIcon.svelte';
+	import {
+		CHAT_EXAMPLE,
+		DISCORD_INVITE,
+		OMNIBOT_REPO,
+		REPOS,
+		TOPICS
+	} from '#lib/content/site';
+
+	const toneClasses: Record<string, string> = {
+		blurple: 'border-l-blurple',
+		green: 'border-l-green-code',
+		amber: 'border-l-amber-code'
+	};
+</script>
+
+<svelte:head>
+	<title>Graven — Développement · Communauté Discord de programmation</title>
+	<meta
+		name="description"
+		content="Graven est une communauté francophone de développeurs sur Discord : entraide, partage de projets et discussion technique. Rejoignez-nous."
+	/>
+	<meta property="og:title" content="Graven — Développement" />
+	<meta
+		property="og:description"
+		content="Communauté de programmation et de développeurs francophones sur Discord."
+	/>
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://discord.gg/graven" />
+</svelte:head>
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+	<div
+		class="pointer-events-none absolute inset-0"
+		style="background: radial-gradient(60rem 30rem at 80% -10%, rgba(88,101,242,.18), transparent 70%)"
+	></div>
+	<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-2 lg:pt-24">
+		<div>
+			<h1 class="font-display text-4xl font-bold leading-[1.1] tracking-tight text-paper sm:text-5xl">
+				Développer ne devrait pas être un sport solitaire.
+			</h1>
+			<p class="mt-5 max-w-xl text-lg leading-relaxed text-mist">
+				Graven est une communauté francophone de développeurs et de programmeurs, sur Discord. On y
+				pose des questions, on y corrige du code, on y partage des projets — et on y apprend tous les
+				jours.
+			</p>
+			<div class="mt-9">
+				<LiveStats />
+			</div>
+			<div class="mt-9 flex flex-wrap items-center gap-4">
+				<a
+					href={DISCORD_INVITE}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex items-center gap-2.5 rounded-md bg-blurple px-6 py-3 font-medium text-white transition-colors hover:bg-blurple-soft"
+				>
+					<DiscordIcon class="size-5" />
+					Rejoindre le serveur
+				</a>
+				<a
+					href="/omnibot"
+					class="inline-flex items-center gap-2 rounded-md border border-edge px-6 py-3 font-medium text-paper transition-colors hover:border-blurple hover:text-blurple-soft"
+				>
+					Découvrir OmniBot
+				</a>
+			</div>
+		</div>
+		<div class="lg:pl-6">
+			<ChatMock messages={CHAT_EXAMPLE} />
+		</div>
+	</div>
+</section>
+
+<!-- Le serveur -->
+<section id="serveur" class="mx-auto w-full max-w-6xl scroll-mt-20 px-5 py-20 sm:px-8">
+	<div class="max-w-2xl">
+		<h2 class="font-display text-2xl font-bold tracking-tight text-paper sm:text-3xl">
+			Une communauté technique qui répond vraiment
+		</h2>
+		<p class="mt-3 text-mist">
+				Ici, pas de fantômes : des développeurs actifs, toutes langues et tous niveaux, réunis par
+			l'envie de comprendre et de faire.
+		</p>
+	</div>
+	<ul class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+		{#each TOPICS as t}
+			<li class="border-l-2 pl-5 {toneClasses[t.tone]}">
+				<h3 class="font-display text-lg font-medium text-paper">{t.title}</h3>
+				<p class="mt-1.5 text-sm leading-relaxed text-mist">{t.description}</p>
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<!-- OmniBot -->
+<section class="border-y border-edge/60 bg-panel/40">
+	<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-5">
+		<div class="lg:col-span-3">
+			<p class="font-mono text-sm text-blurple-soft">OmniBot</p>
+			<h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-paper sm:text-3xl">
+				Le bot de la communauté, construit par elle
+			</h2>
+			<p class="mt-3 max-w-lg text-mist">
+				Un bot Discord modulaire : chaque fonctionnalité est un module indépendant, installable par
+				serveur et configurable sans toucher au code. C'est aussi notre projet open source phare —
+				votre premier module est bienvenu.
+			</p>
+			<a
+				href="/omnibot"
+				class="mt-6 inline-flex items-center gap-2 font-medium text-blurple-soft transition-colors hover:text-paper"
+			>
+				Voir la page OmniBot
+			</a>
+		</div>
+		<div class="lg:col-span-2">
+			<pre class="overflow-x-auto rounded-xl border border-edge bg-ink p-5 font-mono text-sm leading-relaxed"><code><span class="text-mist">src/modules/</span>
+<span class="text-mist">  welcome/</span>
+    <span class="text-green-code">index.ts</span>   <span class="text-mist"># commandes, événements, config</span>
+<span class="text-mist">  leveling/</span>
+    <span class="text-green-code">index.ts</span>
+<span class="text-mist">  jeux/</span>
+    <span class="text-green-code">index.ts</span>
+<span class="text-mist">  </span><span class="text-amber-code">mon-module/</span>  <span class="text-mist"># le vôtre, bientôt ?</span></code></pre>
+		</div>
+	</div>
+</section>
+
+<!-- Écosystème -->
+<section class="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
+	<div class="flex flex-wrap items-end justify-between gap-4">
+		<div class="max-w-2xl">
+			<h2 class="font-display text-2xl font-bold tracking-tight text-paper sm:text-3xl">
+				Un écosystème open source
+			</h2>
+			<p class="mt-3 text-mist">
+				Le serveur vit avec ses propres outils, développés et publiés par l'équipe sur GitHub.
+			</p>
+		</div>
+		<a
+			href="https://github.com/GravenDev"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="inline-flex items-center gap-2 text-sm font-medium text-mist transition-colors hover:text-paper"
+		>
+			<GitHubIcon class="size-4" /> github.com/GravenDev
+		</a>
+	</div>
+	<ul class="mt-8 divide-y divide-edge/60 border-y border-edge/60">
+		{#each REPOS as r}
+			<li>
+				<a
+					href={r.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="group flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4 transition-colors hover:bg-panel/40"
+				>
+					<span class="font-mono text-sm font-medium text-paper group-hover:text-blurple-soft"
+						>{r.name}</span
+					>
+					<span class="text-sm text-mist">{r.description}</span>
+					<span class="ml-auto font-mono text-xs text-mist">{r.language} · ★ {r.stars}</span>
+				</a>
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<!-- CTA final -->
+<section class="mx-auto w-full max-w-6xl px-5 pb-24 pt-4 sm:px-8">
+	<div
+		class="relative overflow-hidden rounded-2xl border border-blurple/40 bg-panel px-8 py-14 text-center"
 	>
-		Découvrir OmniBot
-	</a>
+		<div
+			class="pointer-events-none absolute inset-0"
+			style="background: radial-gradient(40rem 18rem at 50% 120%, rgba(88,101,242,.22), transparent 70%)"
+		></div>
+		<h2 class="relative font-display text-2xl font-bold tracking-tight text-paper sm:text-3xl">
+			Le prochain message utile vous attend sur Graven
+		</h2>
+		<p class="relative mx-auto mt-3 max-w-md text-mist">
+			Une invitation, un salon, une réponse. Rejoignez plus de 13 000 développeurs francophones.
+		</p>
+		<a
+			href={DISCORD_INVITE}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="relative mt-8 inline-flex items-center gap-2.5 rounded-md bg-blurple px-7 py-3 font-medium text-white transition-colors hover:bg-blurple-soft"
+		>
+			<DiscordIcon class="size-5" />
+			discord.gg/graven
+		</a>
+	</div>
 </section>
