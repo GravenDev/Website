@@ -23,7 +23,7 @@
 		<nav class="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-5 text-sm sm:px-8">
 			<a href="/" class="flex items-center gap-2.5">
 				<img src="/logo.png" alt="Logo Graven" class="size-8 rounded-lg" />
-				<span class="font-display text-lg font-bold tracking-tight text-paper">
+				<span class="hidden font-display text-lg font-bold tracking-tight text-paper sm:inline">
 					Graven<span class="text-graven">Dev</span>
 				</span>
 			</a>
@@ -66,7 +66,7 @@
 				© {new Date().getFullYear()} Graven — Développement · Communauté de programmation
 				francophone
 			</p>
-			<ul class="flex gap-5 sm:ml-auto">
+			<ul class="flex flex-wrap gap-x-5 gap-y-2 sm:ml-auto">
 				<li>
 					<a href={DISCORD_INVITE} class="transition-colors hover:text-paper" rel="noopener"
 						>Discord</a

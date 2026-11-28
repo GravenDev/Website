@@ -35,8 +35,9 @@
 		class="pointer-events-none absolute inset-0"
 		style="background: radial-gradient(60rem 30rem at 80% -10%, rgba(255,145,66,.16), transparent 70%)"
 	></div>
-	<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-2 lg:pt-24">
+	<div class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-2 lg:pt-24">
 		<div>
+			<img src="/logo.png" alt="" aria-hidden="true" class="mb-6 size-16 rounded-2xl" />
 			<h1 class="font-display text-4xl font-bold leading-[1.1] tracking-tight text-paper sm:text-5xl">
 				Développer ne devrait pas être un sport solitaire.
 			</h1>
@@ -48,19 +49,19 @@
 			<div class="mt-9">
 				<LiveStats />
 			</div>
-			<div class="mt-9 flex flex-wrap items-center gap-4">
+			<div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
 				<a
 					href={DISCORD_INVITE}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center gap-2.5 rounded-md bg-blurple px-6 py-3 font-medium text-white transition-colors hover:bg-blurple-soft"
+					class="inline-flex w-full items-center justify-center gap-2.5 rounded-md bg-blurple px-6 py-3 font-medium text-white transition-colors hover:bg-blurple-soft sm:w-auto"
 				>
 					<DiscordIcon class="size-5" />
 					Rejoindre le serveur
 				</a>
 				<a
 					href="/omnibot"
-					class="inline-flex items-center gap-2 rounded-md border border-edge px-6 py-3 font-medium text-paper transition-colors hover:border-blurple hover:text-blurple-soft"
+					class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-edge px-6 py-3 font-medium text-paper transition-colors hover:border-blurple hover:text-blurple-soft sm:w-auto"
 				>
 					Découvrir OmniBot
 				</a>
@@ -95,7 +96,7 @@
 
 <!-- OmniBot -->
 <section class="border-y border-edge/60 bg-panel/40">
-	<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-5">
+	<div class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-5">
 		<div class="lg:col-span-3">
 			<p class="font-mono text-sm text-graven">OmniBot</p>
 			<h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-paper sm:text-3xl">
@@ -113,8 +114,8 @@
 				Voir la page OmniBot
 			</a>
 		</div>
-		<div class="lg:col-span-2">
-			<pre class="overflow-x-auto rounded-xl border border-edge bg-ink p-5 font-mono text-sm leading-relaxed"><code><span class="text-mist">src/modules/</span>
+		<div class="min-w-0 lg:col-span-2">
+			<pre class="max-w-full overflow-x-auto rounded-xl border border-edge bg-ink p-5 font-mono text-sm leading-relaxed"><code><span class="text-mist">src/modules/</span>
 <span class="text-mist">  welcome/</span>
     <span class="text-green-code">index.ts</span>   <span class="text-mist"># commandes, événements, config</span>
 <span class="text-mist">  leveling/</span>
@@ -128,7 +129,7 @@
 
 <!-- Le serveur -->
 <section class="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-	<div class="grid items-center gap-10 lg:grid-cols-5">
+	<div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-5">
 		<div class="lg:col-span-3">
 			<h2 class="font-display text-2xl font-bold tracking-tight text-paper sm:text-3xl">
 				Graven — Développement | Programmation & Informatique

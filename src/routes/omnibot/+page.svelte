@@ -35,12 +35,12 @@
 				est un module indépendant qu'un administrateur active sur son serveur, sans redéploiement et
 				sans toucher au cœur du bot.
 			</p>
-			<div class="mt-8 flex flex-wrap gap-4">
+			<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
 				<a
 					href={OMNIBOT_DOCS}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center gap-2.5 rounded-md bg-graven px-6 py-3 font-medium text-ink transition-colors hover:bg-graven-soft"
+					class="inline-flex w-full items-center justify-center gap-2.5 rounded-md bg-graven px-6 py-3 font-medium text-ink transition-colors hover:bg-graven-soft sm:w-auto"
 				>
 					Consulter la documentation
 				</a>
@@ -48,7 +48,7 @@
 					href={OMNIBOT_REPO}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center gap-2 rounded-md border border-edge px-6 py-3 font-medium text-paper transition-colors hover:border-blurple hover:text-blurple-soft"
+					class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-edge px-6 py-3 font-medium text-paper transition-colors hover:border-blurple hover:text-blurple-soft sm:w-auto"
 				>
 					<GitHubIcon class="size-4" />
 					Code source
