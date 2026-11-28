@@ -2,19 +2,14 @@
 	import ChatMock from '#lib/components/ChatMock.svelte';
 	import LiveStats from '#lib/components/LiveStats.svelte';
 	import DiscordIcon from '#lib/components/DiscordIcon.svelte';
-	import GitHubIcon from '#lib/components/GitHubIcon.svelte';
-	import {
-		CHAT_EXAMPLE,
-		DISCORD_INVITE,
-		OMNIBOT_REPO,
-		REPOS,
-		TOPICS
-	} from '#lib/content/site';
+	import DiscordWidget from '#lib/components/DiscordWidget.svelte';
+	import { CHAT_EXAMPLE, DISCORD_INVITE, TOPICS } from '#lib/content/site';
 
 	const toneClasses: Record<string, string> = {
-		blurple: 'border-l-blurple',
+		primary: 'border-l-graven',
 		green: 'border-l-green-code',
-		amber: 'border-l-amber-code'
+		secondary: 'border-l-secondary',
+		violet: 'border-l-violet'
 	};
 </script>
 
@@ -30,6 +25,7 @@
 		content="Communauté de programmation et de développeurs francophones sur Discord."
 	/>
 	<meta property="og:type" content="website" />
+	<meta property="og:image" content="/logo.png" />
 	<meta property="og:url" content="https://discord.gg/graven" />
 </svelte:head>
 
@@ -37,7 +33,7 @@
 <section class="relative overflow-hidden">
 	<div
 		class="pointer-events-none absolute inset-0"
-		style="background: radial-gradient(60rem 30rem at 80% -10%, rgba(88,101,242,.18), transparent 70%)"
+		style="background: radial-gradient(60rem 30rem at 80% -10%, rgba(255,145,66,.16), transparent 70%)"
 	></div>
 	<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-2 lg:pt-24">
 		<div>
@@ -83,7 +79,7 @@
 			Une communauté technique qui répond vraiment
 		</h2>
 		<p class="mt-3 text-mist">
-				Ici, pas de fantômes : des développeurs actifs, toutes langues et tous niveaux, réunis par
+				Ici, pas de fantômes : des développeurs actifs, tous langages et tous niveaux, réunis par
 			l'envie de comprendre et de faire.
 		</p>
 	</div>
@@ -101,7 +97,7 @@
 <section class="border-y border-edge/60 bg-panel/40">
 	<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-5">
 		<div class="lg:col-span-3">
-			<p class="font-mono text-sm text-blurple-soft">OmniBot</p>
+			<p class="font-mono text-sm text-graven">OmniBot</p>
 			<h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-paper sm:text-3xl">
 				Le bot de la communauté, construit par elle
 			</h2>
@@ -130,44 +126,41 @@
 	</div>
 </section>
 
-<!-- Écosystème -->
+<!-- Le serveur -->
 <section class="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-	<div class="flex flex-wrap items-end justify-between gap-4">
-		<div class="max-w-2xl">
+	<div class="grid items-center gap-10 lg:grid-cols-5">
+		<div class="lg:col-span-3">
 			<h2 class="font-display text-2xl font-bold tracking-tight text-paper sm:text-3xl">
-				Un écosystème open source
+				Graven — Développement | Programmation & Informatique
 			</h2>
-			<p class="mt-3 text-mist">
-				Le serveur vit avec ses propres outils, développés et publiés par l'équipe sur GitHub.
+			<p class="mt-4 max-w-xl text-mist">
+				Plus de 13 000 personnes qui codent en français. Des débutants qui posent leurs premières
+				questions, des développeurs qui dépannent, des pros qui partagent leur métier. Personne
+				n'y est jugé sur son niveau — seulement sur sa curiosité.
 			</p>
+			<ul class="mt-8 space-y-3 text-sm text-mist">
+				<li class="flex items-baseline gap-3">
+					<span class="font-mono text-graven">#</span>
+					Des salons par techno : Python, Java, C/C++, Web, bases de données, systèmes
+				</li>
+				<li class="flex items-baseline gap-3">
+					<span class="font-mono text-graven">#</span>
+					Tout en français : entraide, partage d'idées, support sur vos projets
+				</li>
+				<li class="flex items-baseline gap-3">
+					<span class="font-mono text-graven">#</span>
+					Des bots développés par l'équipe : leveling, jeux, outils du quotidien
+				</li>
+				<li class="flex items-baseline gap-3">
+					<span class="font-mono text-graven">#</span>
+					Toujours quelqu'un en ligne pour vous répondre, quelle que soit l'heure
+				</li>
+			</ul>
 		</div>
-		<a
-			href="https://github.com/GravenDev"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="inline-flex items-center gap-2 text-sm font-medium text-mist transition-colors hover:text-paper"
-		>
-			<GitHubIcon class="size-4" /> github.com/GravenDev
-		</a>
+		<div class="lg:col-span-2">
+			<DiscordWidget />
+		</div>
 	</div>
-	<ul class="mt-8 divide-y divide-edge/60 border-y border-edge/60">
-		{#each REPOS as r}
-			<li>
-				<a
-					href={r.url}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="group flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4 transition-colors hover:bg-panel/40"
-				>
-					<span class="font-mono text-sm font-medium text-paper group-hover:text-blurple-soft"
-						>{r.name}</span
-					>
-					<span class="text-sm text-mist">{r.description}</span>
-					<span class="ml-auto font-mono text-xs text-mist">{r.language} · ★ {r.stars}</span>
-				</a>
-			</li>
-		{/each}
-	</ul>
 </section>
 
 <!-- CTA final -->
@@ -177,7 +170,7 @@
 	>
 		<div
 			class="pointer-events-none absolute inset-0"
-			style="background: radial-gradient(40rem 18rem at 50% 120%, rgba(88,101,242,.22), transparent 70%)"
+			style="background: radial-gradient(40rem 18rem at 50% 120%, rgba(255,145,66,.20), transparent 70%)"
 		></div>
 		<h2 class="relative font-display text-2xl font-bold tracking-tight text-paper sm:text-3xl">
 			Le prochain message utile vous attend sur Graven

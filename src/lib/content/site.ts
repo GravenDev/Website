@@ -15,7 +15,7 @@ export const FALLBACK_STATS = {
 export type Topic = {
 	title: string;
 	description: string;
-	tone: 'blurple' | 'green' | 'amber';
+	tone: 'primary' | 'green' | 'secondary' | 'violet';
 };
 
 export const TOPICS: Topic[] = [
@@ -23,65 +23,25 @@ export const TOPICS: Topic[] = [
 		title: 'Entraide au quotidien',
 		description:
 			 "Une question, un bug, une erreur incompréhensible ? Posez-la. Des gens répondent, en français, sans vous faire sentir que votre problème est « trop simple ».",
-		tone: 'blurple'
+		tone: 'primary'
 	},
 	{
 		title: 'Python, Java, Web…',
 		description:
-			 'Les langues les plus actives du serveur, mais toutes les technos ont leur salon : C, C++, base de données, réseaux, systèmes, développement mobile.',
+			 'Les langages de programmation les plus actifs du serveur, mais toutes les technos ont leur salon : C, C++, bases de données, réseaux, systèmes, développement mobile.',
 		tone: 'green'
 	},
 	{
 		title: 'Partage de projets',
 		description:
 			 "Vitrine de projets, revues de code, retours d'expérience. Vos travaux trouvent ici une oreille technique et des conseils concrets.",
-		tone: 'amber'
+		tone: 'secondary'
 	},
 	{
 		title: 'Actualité & culture dev',
 		description:
 			 "Veille technologique, articles, événements et débats. L'info qui compte pour les développeurs, filtrée par la communauté.",
-		tone: 'blurple'
-	}
-];
-
-export type Repo = {
-	name: string;
-	language: string;
-	description: string;
-	stars: number;
-	url: string;
-	archived?: boolean;
-};
-
-export const REPOS: Repo[] = [
-	{
-		name: 'OmniBot',
-		language: 'TypeScript',
-		description: 'Bot Discord modulaire de la communauté',
-		stars: 4,
-		url: OMNIBOT_REPO
-	},
-	{
-		name: 'ServeurDiscord',
-		language: '—',
-		description: 'Spécification et documentation du serveur',
-		stars: 7,
-		url: 'https://github.com/GravenDev/ServeurDiscord'
-	},
-	{
-		name: 'AsyncLevelling',
-		language: 'Java',
-		description: 'Bot de leveling, actif sur le serveur',
-		stars: 4,
-		url: 'https://github.com/GravenDev/AsyncLevelling'
-	},
-	{
-		name: 'DJ4H',
-		language: 'Python',
-		description: "Bot du jeu des « 4H » du serveur",
-		stars: 3,
-		url: 'https://github.com/GravenDev/DJ4H'
+		tone: 'violet'
 	}
 ];
 
@@ -96,7 +56,7 @@ export type Message = {
 export const CHAT_EXAMPLE: Message[] = [
 	{
 		author: 'Léa',
-		color: 'var(--color-blurple-soft)',
+		color: 'var(--color-graven)',
 		time: '14:02',
 		content: [
 			"Bonjour, mon script plante avec ",
@@ -120,7 +80,7 @@ export const CHAT_EXAMPLE: Message[] = [
 	},
 	{
 		author: 'Léa',
-		color: 'var(--color-blurple-soft)',
+		color: 'var(--color-graven)',
 		time: '14:05',
 		content: ['Effectivement… ', { code: 'return []' }, ' et tout roule. Merci !']
 	}

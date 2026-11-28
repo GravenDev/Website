@@ -1,21 +1,28 @@
 @import 'tailwindcss';
 
 @theme {
-	/* Palette « éditeur de code, de nuit » */
-	--color-ink: #0f1420;
-	--color-panel: #161d2c;
-	--color-panel-2: #1b2436;
-	--color-edge: #26314a;
-	--color-mist: #8b97b0;
-	--color-paper: #dce4f2;
-	--color-blurple: #5865f2;
-	--color-blurple-soft: #7986f5;
-	--color-amber-code: #e8a33d;
-	--color-green-code: #7fd88f;
-	--color-red-code: #f07f7f;
+	/* Charte graphique Graven (Couleurs.svg) — neutres chauds, orange primaire, Blue d'accent */
+	--color-ink: #1c1a19;
+	--color-panel: #242220;
+	--color-panel-2: #2c2a27;
+	--color-edge: #3f3c38;
+	--color-mist: #898887;
+	--color-paper: #eeeeee;
+	/* Blue charte — liens et accents secondaires */
+	--color-blurple: #5f77f2;
+	--color-blurple-soft: #8190f6;
+	/* Primary charte —CTA et marque */
+	--color-graven: #ff9142;
+	--color-graven-soft: #ffa666;
+	/* Secondaire charte */
+	--color-secondary: #34ace0;
+	--color-violet: #aa5ef8;
+	--color-amber-code: #efce7a;
+	--color-green-code: #21bf61;
+	--color-red-code: #d63838;
 
-	--font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-	--font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+	--font-body: 'Outfit', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
 }
 

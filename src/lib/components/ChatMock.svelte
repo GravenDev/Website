@@ -12,7 +12,7 @@
 >
 	<div class="flex items-center gap-2 border-b border-edge/70 bg-panel-2 px-4 py-2.5">
 		<span class="font-mono text-sm text-mist">#</span>
-		<span class="text-sm font-semibold text-paper">aide-python</span>
+		<span class="text-sm font-semibold text-paper">❔︱python︱pygame</span>
 		<span class="ml-auto font-mono text-xs text-mist">salon d'aide · Graven</span>
 	</div>
 	<ul class="space-y-5 px-4 py-5 sm:px-5">

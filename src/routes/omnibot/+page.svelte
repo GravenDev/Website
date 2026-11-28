@@ -24,7 +24,7 @@
 		<div class="max-w-3xl">
 			<div class="flex items-center gap-3">
 				<h1 class="font-display text-4xl font-bold tracking-tight text-paper sm:text-5xl">
-					Omni<span class="text-blurple-soft">Bot</span>
+					Omni<span class="text-graven">Bot</span>
 				</h1>
 				<span class="rounded-full border border-edge px-3 py-1 font-mono text-xs text-mist"
 					>GPL-3.0</span
@@ -40,7 +40,7 @@
 					href={OMNIBOT_DOCS}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center gap-2.5 rounded-md bg-blurple px-6 py-3 font-medium text-white transition-colors hover:bg-blurple-soft"
+					class="inline-flex items-center gap-2.5 rounded-md bg-graven px-6 py-3 font-medium text-ink transition-colors hover:bg-graven-soft"
 				>
 					Consulter la documentation
 				</a>

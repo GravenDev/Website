@@ -1,12 +1,10 @@
 <script lang="ts">
 	import '../app.css';
-	import '@fontsource/space-grotesk/500.css';
-	import '@fontsource/space-grotesk/700.css';
-	import '@fontsource/instrument-sans/400.css';
-	import '@fontsource/instrument-sans/500.css';
+	import '@fontsource/outfit/400.css';
+	import '@fontsource/outfit/500.css';
+	import '@fontsource/outfit/700.css';
 	import '@fontsource/jetbrains-mono/400.css';
 	import '@fontsource/jetbrains-mono/500.css';
-	import favicon from '#lib/assets/favicon.svg';
 	import DiscordIcon from '#lib/components/DiscordIcon.svelte';
 	import GitHubIcon from '#lib/components/GitHubIcon.svelte';
 	import { DISCORD_INVITE, ORG_GITHUB, OMNIBOT_DOCS, OMNIBOT_REPO } from '#lib/content/site';
@@ -16,18 +14,21 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
-	<meta name="theme-color" content="#0f1420" />
+	<link rel="icon" href="/logo.png" />
+	<meta name="theme-color" content="#1c1a19" />
 </svelte:head>
 
 <div class="flex min-h-screen flex-col">
 	<header class="sticky top-0 z-20 border-b border-edge/60 bg-ink/85 backdrop-blur">
 		<nav class="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-5 text-sm sm:px-8">
-			<a href="/" class="font-display text-lg font-bold tracking-tight text-paper">
-				Graven<span class="text-blurple-soft">Dev</span>
+			<a href="/" class="flex items-center gap-2.5">
+				<img src="/logo.png" alt="Logo Graven" class="size-8 rounded-lg" />
+				<span class="font-display text-lg font-bold tracking-tight text-paper">
+					Graven<span class="text-graven">Dev</span>
+				</span>
 			</a>
 			<div class="ml-auto flex items-center gap-5">
-				<a href="/#serveur" class="hidden text-mist transition-colors hover:text-paper sm:block"
+				<a href="/" class="hidden text-mist transition-colors hover:text-paper sm:block"
 					>Le serveur</a
 				>
 				<a href="/omnibot" class="text-mist transition-colors hover:text-paper">OmniBot</a>
