@@ -8,6 +8,8 @@ export const OMNIBOT_DOCS = 'https://gravendev.github.io/OmniBot/';
 export const ORG_GITHUB = 'https://github.com/GravenDev';
 /** Logo OmniBot (dossier static/), utilisé dans le hero et comme og:image. */
 export const OMNIBOT_LOGO = '/logo-omnibot.png';
+/** Bannière 1200×630 (dossier static/), og:image de l'accueil et preview sociale GitHub. */
+export const SOCIAL_PREVIEW = '/social-preview.png';
 
 /** Valeurs de repli si l'API Discord est injoignable depuis le navigateur. */
 export const FALLBACK_STATS = {
