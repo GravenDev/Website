@@ -3,7 +3,7 @@
 	import LiveStats from '#lib/components/LiveStats.svelte';
 	import DiscordIcon from '#lib/components/DiscordIcon.svelte';
 	import DiscordWidget from '#lib/components/DiscordWidget.svelte';
-	import { CHAT_EXAMPLE, DISCORD_INVITE, TOPICS } from '#lib/content/site';
+	import { CHAT_EXAMPLE, DISCORD_INVITE, SITE_URL, TOPICS } from '#lib/content/site';
 
 	const toneClasses: Record<string, string> = {
 		primary: 'border-l-graven',
@@ -25,8 +25,8 @@
 		content="Communauté de programmation et de développeurs francophones sur Discord."
 	/>
 	<meta property="og:type" content="website" />
-	<meta property="og:image" content="/logo.png" />
-	<meta property="og:url" content="https://discord.gg/graven" />
+	<meta property="og:image" content={SITE_URL + '/logo.png'} />
+	<meta property="og:url" content={SITE_URL + '/'} />
 </svelte:head>
 
 <!-- Hero -->
@@ -158,7 +158,7 @@
 				</li>
 			</ul>
 		</div>
-		<div class="lg:col-span-2">
+		<div class="min-w-0 lg:col-span-2">
 			<DiscordWidget />
 		</div>
 	</div>

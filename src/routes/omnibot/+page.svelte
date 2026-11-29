@@ -1,7 +1,7 @@
 <script lang="ts">
 	import GitHubIcon from '#lib/components/GitHubIcon.svelte';
 	import DiscordIcon from '#lib/components/DiscordIcon.svelte';
-	import { DISCORD_INVITE, OMNIBOT_DOCS, OMNIBOT_REPO } from '#lib/content/site';
+	import { DISCORD_INVITE, OMNIBOT_DOCS, OMNIBOT_LOGO, OMNIBOT_REPO, SITE_URL } from '#lib/content/site';
 	import { BOT_FEATURES, BOT_STACK, MODULE_LIFECYCLE } from '#lib/content/omnibot';
 </script>
 
@@ -16,14 +16,15 @@
 		property="og:description"
 		content="Le bot Discord de la communauté Graven : modules installables par serveur, commandes slash, configuration typée."
 	/>
-	<meta property="og:image" content="/logo-omnibot.png" />
+	<meta property="og:image" content={SITE_URL + OMNIBOT_LOGO} />
+	<meta property="og:image:alt" content="Logo OmniBot" />
 </svelte:head>
 
 <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
 	<!-- Hero -->
 	<section class="pb-16 pt-16 sm:pt-20">
 		<div class="max-w-3xl">
-			<img src="/logo-omnibot.png" alt="" aria-hidden="true" class="mb-6 size-16 rounded-2xl" />
+			<img src={OMNIBOT_LOGO} alt="" aria-hidden="true" class="mb-6 size-16 rounded-2xl" />
 			<div class="flex items-center gap-3">
 				<h1 class="font-display text-4xl font-bold tracking-tight text-paper sm:text-5xl">
 					Omni<span class="text-graven">Bot</span>

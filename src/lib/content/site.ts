@@ -1,10 +1,13 @@
 // Sources : API publique Discord (invite « graven », 28 nov. 2026), README du dépôt
 // GravenDev/OmniBot, page de l'organisation GitHub GravenDev.
 
+export const SITE_URL = 'https://gravendev.com';
 export const DISCORD_INVITE = 'https://discord.gg/graven';
 export const OMNIBOT_REPO = 'https://github.com/GravenDev/OmniBot';
 export const OMNIBOT_DOCS = 'https://gravendev.github.io/OmniBot/';
 export const ORG_GITHUB = 'https://github.com/GravenDev';
+/** Logo OmniBot (dossier static/), utilisé dans le hero et comme og:image. */
+export const OMNIBOT_LOGO = '/logo-omnibot.png';
 
 /** Valeurs de repli si l'API Discord est injoignable depuis le navigateur. */
 export const FALLBACK_STATS = {

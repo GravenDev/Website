@@ -1,6 +1,8 @@
 <script lang="ts">
 	// Widget officiel Discord du serveur Graven (id 763846236766732368), thème sombre.
 	// Tant que l'iframe n'a pas chargé, on affiche un repli pour éviter une zone vide.
+	import { DISCORD_INVITE } from '#lib/content/site';
+
 	let loaded = $state(false);
 </script>
 
@@ -14,7 +16,7 @@
 				Le widget Discord affiche ici les membres connectés, en direct du serveur.
 			</p>
 			<a
-				href="https://discord.gg/graven"
+				href={DISCORD_INVITE}
 				target="_blank"
 				rel="noopener noreferrer"
 				class="rounded-md bg-blurple px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blurple-soft"
@@ -31,7 +33,7 @@
 		allowtransparency={true}
 		frameborder="0"
 		sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
-		class="relative block"
+		class="relative block w-full"
 		onload={() => (loaded = true)}
 	></iframe>
 </div>
