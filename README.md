@@ -50,7 +50,7 @@ Fichiers :
 
 Mise en place (une seule fois) :
 
-1. Le dépôt GitHub doit être dans l'organisation `GravenDev` ; l'image est poussée sur `ghcr.io/gravendev/site-gravendev` (doit correspondre à `env.IMAGE` dans le workflow et `image:` dans `compose.yml`). Rendre le package **public** sur GHCR (ou créer un credential dans Portainer) pour que le serveur puisse le tirer.
+1. L'image est poussée sur `ghcr.io/gravendev/website` (identique à `env.IMAGE` dans le workflow et `image:` dans `compose.yml`). Elle est actuellement **publiquement tirable** (vérifié par pull anonyme) — le garder, sinon créer un credential de pull dans Portainer.
 2. Adapter `compose.yml` si votre Traefik n'utilise pas le réseau `traefik`, les entrypoints `web`/`websecure` ou le resolver `letsencrypt`.
 3. Dans Portainer, créer une stack « site-gravendev » à partir du contenu de `compose.yml`, puis cocher/activer le **webhook de stack** et copier son URL.
 4. Dans GitHub → Settings → Secrets → Actions : ajouter `PORTAINER_WEBHOOK_URL` contenant cette URL.
