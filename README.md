@@ -51,8 +51,18 @@ Fichiers :
 Mise en place (une seule fois) :
 
 1. L'image est poussée sur `ghcr.io/gravendev/website` (identique à `env.IMAGE` dans le workflow et `image:` dans `compose.yml`). Elle est actuellement **publiquement tirable** (vérifié par pull anonyme) — le garder, sinon créer un credential de pull dans Portainer.
-2. Adapter `compose.yml` si votre Traefik n'utilise pas le réseau `traefik`, les entrypoints `web`/`websecure` ou le resolver `letsencrypt`.
-3. Dans Portainer, créer une stack « site-gravendev » à partir du contenu de `compose.yml`, puis cocher/activer le **webhook de stack** et copier son URL.
+2. Traefik de l'hôte (config réelle, vérifiée le 2026-11-29) : réseau `web-gateway`, entrypoints `web`/`websecure`. **`gravendev.com` est géré chez OVH** (pas Netlify) → le resolver `letsencrypt` en dnsChallenge ne peut pas le signer. Ajouter un resolver ACME **HTTP-challenge** dans `traefik.yml` :
+   ```yaml
+   certificatesResolvers:
+     letsencrypt-http:
+       acme:
+         email: "contact@redstom.fr"
+         storage: "/acme.json"
+         httpChallenge:
+           entryPoint: web
+   ```
+   puis redémarrer Traefik. (`compose.yml` référence `letsencrypt-http`.)
+3. Dans Portainer, créer une stack à partir du contenu de `compose.yml`, puis cocher/activer le **webhook de stack** et copier son URL. ⚠ Portainer garde sa **copie** du compose : après toute modif de `compose.yml` ici, recoller le nouveau contenu dans la stack (le webhook redéploie le contenu enregistré, il ne relit pas le dépôt).
 4. Dans GitHub → Settings → Secrets → Actions : ajouter `PORTAINER_WEBHOOK_URL` contenant cette URL.
 5. Pousser sur `main` : l'action se déclenche et redéploie automatiquement.
 

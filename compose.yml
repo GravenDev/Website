@@ -1,23 +1,31 @@
-# Déploiement du site GravenDev derrière un Traefik déjà présent sur l'hôte.
+# Déploiement du site GravenDev derrière le Traefik de l'hôte.
 #
-# HTTPS : la totalité du TLS est gérée ici, par Traefik —
-#   - entrypoint websecure (443) + certificat Let's Encrypt (resolver ACME) ;
-#   - tout le HTTP (entrypoint web, 80) est renvoyé en 301 vers https:// ;
-#   - www.gravendev.com (en HTTPS) est renvoyé en 301 vers l'apex ;
-#   - HSTS 1 an + TLS 1.2 minimum.
-# Le conteneur nginx ne fait que servir du HTTP interne sur 80 ; il n'est
-# jamais exposé à Internet.
+# Spécifique à CE serveur (verifié 2026-11-29) :
+#   - réseau Docker de Traefik : "web-gateway" (providers.docker.network) ;
+#   - entrypoints : "web" (80, redirection globale -> websecure) et
+#     "websecure" (443) ;
+#   - gravendev.com est géré chez OVH (pas Netlify) => le dnsChallenge
+#     "letsencrypt" existant ne peut pas signer ce domaine. On utilise un
+#     resolver ACME en HTTP-challenge, à ajouter dans traefik.yml :
 #
-# Prérequis (adapter les valeurs si votre config diffère) :
-#   - réseau Docker externe "traefik" ;
-#   - entrypoints Traefik "web" (80) et "websecure" (443) ;
-#   - resolver ACME "letsencrypt".
-# Étiquettes en syntaxe Traefik v3 (middlewares sts/redirectregex, options TLS).
+#       certificatesResolvers:
+#         letsencrypt-http:
+#           acme:
+#             email: "contact@redstom.fr"
+#             storage: "/acme.json"
+#             httpChallenge:
+#               entryPoint: web
 #
-# Déploiement initial (une fois) dans Portainer : créer une Stack "site-gravendev"
-# à partir de ce fichier, récupérer son URL de webhook, l'ajouter en secret
-# GitHub PORTAINER_WEBHOOK_URL. L'action GitHub pousse la nouvelle image GHCR
-# puis POST sur le webhook : Portainer re-tire :latest et redémarre.
+#   (Traefik exclut automatiquement /.well-known/acme-challenge/ de la
+#    redirection 80->443 ; redémarrer Traefik après modif du fichier.)
+#
+# ⚠ Portainer conserve sa COPIE du compose : après changement ici, coller le
+#   nouveau contenu dans la stack puis « Update the stack ». Le webhook ne
+#   relit pas ce fichier du dépôt, il redéploie le contenu enregistré.
+#
+# NOTE : en provider docker, UN label invalide fait rejeter TOUS les labels
+# du conteneur (le router n'existe alors pas -> 404 Traefik + défaut cert).
+# Les middlewares ci-dessous sont vérifiés contre la doc Traefik v3.7.
 
 services:
   site:
@@ -27,38 +35,38 @@ services:
     # Portainer doit re-tirer l'image à chaque redéploiement du webhook.
     pull_policy: always
     networks:
-      - traefik
+      - web-gateway
     labels:
       traefik.enable: "true"
+      traefik.docker.network: "web-gateway"
 
       # ---------- HTTPS — gravendev.com ----------
       traefik.http.routers.gravendev.rule: "Host(`gravendev.com`)"
       traefik.http.routers.gravendev.entrypoints: "websecure"
       traefik.http.routers.gravendev.tls: "true"
-      traefik.http.routers.gravendev.tls.certresolver: "letsencrypt"
-      traefik.http.routers.gravendev.tls.options: "gravendev-tls@docker"
+      traefik.http.routers.gravendev.tls.certresolver: "letsencrypt-http"
       traefik.http.routers.gravendev.middlewares: "gravendev-hsts"
       traefik.http.services.gravendev.loadbalancer.server.port: "80"
 
-      # Options TLS : 1.2 minimum (Traefik v3)
-      traefik.http.options.gravendev-tls.tls.minversion: "VersionTLS12"
-
-      # HSTS : 1 an, sous-domaines inclus, précharge
-      traefik.http.middlewares.gravendev-hsts.sts.seconds: "31536000"
-      traefik.http.middlewares.gravendev-hsts.sts.includeSubdomains: "true"
-      traefik.http.middlewares.gravendev-hsts.sts.preload: "true"
+      # HSTS via le middleware `headers` (pas de middleware `sts` en v3) :
+      # 1 an, sous-domaines inclus, éligible au preload.
+      traefik.http.middlewares.gravendev-hsts.headers.stsSeconds: "31536000"
+      traefik.http.middlewares.gravendev-hsts.headers.stsIncludeSubdomains: "true"
+      traefik.http.middlewares.gravendev-hsts.headers.stsPreload: "true"
 
       # ---------- HTTPS — www -> 301 vers l'apex ----------
       traefik.http.routers.gravendev-www.rule: "Host(`www.gravendev.com`)"
       traefik.http.routers.gravendev-www.entrypoints: "websecure"
       traefik.http.routers.gravendev-www.tls: "true"
-      traefik.http.routers.gravendev-www.tls.certresolver: "letsencrypt"
+      traefik.http.routers.gravendev-www.tls.certresolver: "letsencrypt-http"
       traefik.http.routers.gravendev-www.middlewares: "gravendev-www-redirect"
       traefik.http.middlewares.gravendev-www-redirect.redirectregex.regex: "^https://www\\.gravendev\\.com/(.*)"
       traefik.http.middlewares.gravendev-www-redirect.redirectregex.replacement: "https://gravendev.com/$${1}"
       traefik.http.middlewares.gravendev-www-redirect.redirectregex.permanent: "true"
 
       # ---------- HTTP (80) -> 301 HTTPS, apex + www ----------
+      # (Redondant avec la redirection globale de l'entrypoint web, mais
+      #  explicite : ne dépend pas d'une config hors de ce fichier.)
       traefik.http.routers.gravendev-http.rule: "Host(`gravendev.com`) || Host(`www.gravendev.com`)"
       traefik.http.routers.gravendev-http.entrypoints: "web"
       traefik.http.routers.gravendev-http.middlewares: "gravendev-https"
@@ -66,5 +74,5 @@ services:
       traefik.http.middlewares.gravendev-https.redirectscheme.permanent: "true"
 
 networks:
-  traefik:
+  web-gateway:
     external: true
